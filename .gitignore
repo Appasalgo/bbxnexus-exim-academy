@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+.DS_Store
+answers.json
+prompts.json.local
+EXIM-practice-*.json

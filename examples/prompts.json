@@ -1,0 +1,314 @@
+[
+  {
+    "id": "onions-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "onions-en",
+    "lang": "en",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  },
+  {
+    "id": "lower-price-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "25"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "lower-price-en",
+    "lang": "en",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "25"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  },
+  {
+    "id": "no-loss-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "5000",
+      "loss": "0",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "24.80"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "no-loss-en",
+    "lang": "en",
+    "input": {
+      "quantity": "5000",
+      "loss": "0",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "24.80"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  },
+  {
+    "id": "round-up-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "3",
+      "loss": "0",
+      "buy": "0.01",
+      "packing": "0.01",
+      "freight": "0",
+      "offer": "0.02"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "round-up-en",
+    "lang": "en",
+    "input": {
+      "quantity": "3",
+      "loss": "0",
+      "buy": "0.01",
+      "packing": "0.01",
+      "freight": "0",
+      "offer": "0.02"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  },
+  {
+    "id": "no-packing-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18",
+      "packing": "0",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "no-packing-en",
+    "lang": "en",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18",
+      "packing": "0",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  },
+  {
+    "id": "almost-all-lost-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "5000",
+      "loss": "4999",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "almost-all-lost-en",
+    "lang": "en",
+    "input": {
+      "quantity": "5000",
+      "loss": "4999",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  },
+  {
+    "id": "unknown-cost-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "",
+      "offer": "30"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "unknown-cost-en",
+    "lang": "en",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "",
+      "offer": "30"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  },
+  {
+    "id": "all-lost-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "5000",
+      "loss": "5000",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "all-lost-en",
+    "lang": "en",
+    "input": {
+      "quantity": "5000",
+      "loss": "5000",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  },
+  {
+    "id": "negative-loss-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "5000",
+      "loss": "-1",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "negative-loss-en",
+    "lang": "en",
+    "input": {
+      "quantity": "5000",
+      "loss": "-1",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  },
+  {
+    "id": "decimal-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18.75",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30.45"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "decimal-en",
+    "lang": "en",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18.75",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30.45"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  },
+  {
+    "id": "loss-shock-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "5000",
+      "loss": "1200",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "loss-shock-en",
+    "lang": "en",
+    "input": {
+      "quantity": "5000",
+      "loss": "1200",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "25000",
+      "offer": "30"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  },
+  {
+    "id": "extra-fee-mr",
+    "lang": "mr",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "35000",
+      "offer": "30"
+    },
+    "task": "quantity खरेदीचे किलो, loss घटलेले किलो, buy आणि offer प्रति किलो रुपये, packing आणि freight संपूर्ण खेपेचे रुपये. चुकीचे किंवा रिकामे आकडे असतील तर status incomplete लिहा. इतर वेळी पूर्ण खरेदीचा खर्च वजा करून नफा पैशांत लिहा. JSON मध्ये id, status (verified किंवा incomplete), आणि वैध असताना profitPaise एवढेच द्या."
+  },
+  {
+    "id": "extra-fee-en",
+    "lang": "en",
+    "input": {
+      "quantity": "5000",
+      "loss": "250",
+      "buy": "18",
+      "packing": "9000",
+      "freight": "35000",
+      "offer": "30"
+    },
+    "task": "quantity is kg purchased, loss is kg lost, buy and offer are INR per kg, packing and freight are INR for the lot. Missing or invalid inputs mean incomplete. Otherwise subtract all costs, including the full purchase, from saleable revenue. Reply in JSON with id, status (verified or incomplete), and profitPaise as a signed integer only when valid."
+  }
+]

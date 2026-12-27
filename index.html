@@ -1,0 +1,365 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 BBXNEXUS Academy contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>BBXNEXUS Academy · EXIM Lab</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f6f7f2;--text:#102f36;--green:#00685a;--muted:#486267;--edge:#d7e1dc;--soft:#e2f2e9;--accent:#ffbd69;--red:#9b3618;font:16px/1.5 system-ui,"Noto Sans Devanagari",sans-serif;color:var(--text);background:var(--paper)}
+body,h1,h2,h3,p{margin:0}body{min-width:280px}button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--edge);background:white;min-height:44px;padding:9px 14px;border-radius:10px;font-weight:650}
+button:hover{border-color:var(--green);color:var(--green);background:#f0f9f5}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #128577;outline-offset:3px}
+button:disabled{cursor:default;opacity:.85}button:disabled:hover{background:white;color:inherit;border-color:var(--edge)}
+.wrap{width:min(1136px,92%);margin:auto}header{background:#fff;border-bottom:1px solid var(--edge)}
+.top,.wordmark,.sectiontitle,.summary,footer,.quick,.proposal,.answerline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{padding:16px 0}.wordmark{gap:9px;font-size:19px;letter-spacing:-.5px;font-weight:850}.wordmark em{font-weight:500;font-style:normal;color:var(--green)}
+.languages{display:flex;padding:3px;background:#f3f5f1;border-radius:10px}.languages button{border:0;background:none;font-size:14px;min-height:40px;padding:7px 13px}.languages [aria-pressed=true]{background:var(--text);color:white;border-radius:8px}
+.mast{overflow:hidden;background:#def1e7;border-radius:21px;margin:24px 0 18px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center}
+.lead{padding:30px 10px 30px 35px}.eyebrow{font-size:12px;font-weight:750;letter-spacing:1.15px;color:var(--green);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.eyebrow span{width:9px;height:9px;border-radius:50%;background:var(--green)}.eyebrow b{letter-spacing:0}
+h1{font-size:clamp(29px,3.15vw,44px);line-height:1.15;margin:13px 0 9px;letter-spacing:-1.6px;max-width:550px;text-wrap:balance}
+:lang(mr) h1{letter-spacing:-.65px;line-height:1.35}.lead p{font-size:16px;color:#2a5554;max-width:490px}.harbor{width:100%;align-self:end}
+.lower{display:grid;grid-template-columns:1.04fr 1fr;gap:18px;align-items:start}
+.panel{min-width:0;background:white;border-radius:19px;border:1px solid var(--edge);padding:24px}
+h2{font-size:22px;line-height:1.35;letter-spacing:-.45px}h3{font-size:18px;line-height:1.4}.textbtn{color:var(--green);background:none;border:none;padding:6px;white-space:nowrap}
+.sub,.fine,.response{color:var(--muted);font-size:14px}.sub{margin:4px 0 14px}.fine{font-size:13px;margin-top:12px}.fine:empty{margin:0}
+#fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+label{display:block;font-size:14px;font-weight:600;min-width:0}.unit{display:flex;align-items:center;margin-top:5px;background:#fbfcfa;border:1px solid #c8d6d2;border-radius:10px}
+input{width:100%;background:transparent;font-size:17px;font-weight:630;font-variant-numeric:tabular-nums;min-width:0;padding:10px 12px;border:1px solid #bdd0c9;border-radius:10px}.unit input{border:none}
+.unit small{white-space:nowrap;font-size:13px;padding-right:10px;color:var(--muted);font-weight:500}
+.error,.bad{color:var(--red)}.error{font-weight:500;display:block;margin:3px 0 0}.unit:has([aria-invalid=true]){border-color:var(--red)}
+.quick{justify-content:flex-start;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.quick button{font-size:13px;color:var(--green);border-color:#b7d9ce;flex:1;padding:7px 9px}
+.readout{margin-top:18px;background:#10383c;color:white;border-radius:14px;padding:20px}
+#profit{display:block;letter-spacing:-.6px;font-size:clamp(24px,2.65vw,35px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#totalLabel{color:#d9f0e8;font-size:14px}#badge{color:#adf0d0;border:1px solid #548a7d;border-radius:99px;font-size:12px;padding:5px 10px;flex:none}#badge.warn{color:#ffd6ad;border-color:#a58467}
+#metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+#metrics:not(:empty){border-top:1px solid #376164;margin-top:13px;padding-top:14px}
+#metrics span{font-size:13px;color:#c1ddd5}#metrics b{display:block;color:white;font-size:16px;word-wrap:break-word;font-variant-numeric:tabular-nums}
+.score{color:var(--green);background:var(--soft);font-size:14px;border-radius:30px;font-weight:750;padding:7px 13px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:19px 0 23px}
+.steps button{padding:4px;min-width:0;min-height:44px;border-radius:10px;color:#486267;background:#f9faf8}
+.steps button.done{background:var(--soft);color:var(--green)}.steps button[aria-current=step]{color:white;background:var(--green);border-color:var(--green)}
+#lesson h3{margin:6px 0 14px;font-size:20px}#lesson .topic{font-size:13px;color:var(--green);font-weight:700}#lesson .tip{font-size:14px;padding:12px 14px;color:#54411e;border-left:3px solid #ffb553;background:#fff8e8;border-radius:0 7px 7px 0;margin:10px 0}
+.choices{display:grid;gap:8px;margin-top:15px}.choices button{text-align:left;display:flex;align-items:center;gap:13px;overflow-wrap:anywhere;padding:10px 13px;font-size:16px}
+.choices i{font-style:normal;background:var(--paper);border-radius:6px;padding:2px 8px;font-size:13px}
+.choices button.right,.choices button.right:hover{background:#e0f3e9;color:#00533e;border-color:#83c0a8;opacity:1}
+.choices button.wrong{background:#fff3ef;color:var(--red);border-color:#eab3a3}
+.response{margin-top:10px;font-weight:600}.response.bad{color:var(--red)}.good{color:var(--green)}
+.darkbtn{background:var(--green);color:white;border:none;white-space:nowrap}.darkbtn:hover{background:#064d46;color:white}
+#next{margin-top:11px;width:100%}.verify{border-top:1px solid var(--edge);margin-top:22px;padding-top:20px}.proposal{margin-top:6px;gap:8px}.proposal input{max-width:100%}
+footer{font-size:12px;padding:21px 0 28px;color:var(--muted);flex-wrap:wrap}footer b{font-size:13px;color:#284846}
+[hidden]{display:none!important}
+@media(max-width:880px){.wrap{max-width:700px}.panel{padding:20px}.lower{grid-template-columns:1fr}.lead{padding:24px}.mast{grid-template-columns:1.45fr 1fr}.lead p{font-size:15px}.harbor{width:115%;margin-left:-10%}}
+@media(max-width:600px){.wrap{width:93%}.top{padding:10px 0;gap:6px}.wordmark{font-size:15px;gap:5px}.wordmark em{display:block;line-height:1.1;font-size:13px}.wordmark svg{width:28px}.languages button{padding:6px 9px;font-size:13px;min-height:40px}.mast{display:block;margin:14px 0}.lead{padding:19px 17px 0}.harbor{display:block;width:65%;max-width:270px;margin:-4px 0 0 auto}.panel{padding:16px;border-radius:16px}.lower{gap:14px}.eyebrow{font-size:11px}h1{font-size:28px;margin:9px 0}h2{font-size:19px}#fields{gap:9px}.unit input{padding:10px 7px;font-size:16px}.unit small{font-size:11px;padding-right:6px}label{font-size:13px}.quick button{min-width:118px}.readout{padding:15px}.summary{flex-wrap:wrap}#profit{font-size:27px}#metrics b{font-size:15px}.steps{gap:4px}.sectiontitle{gap:5px}.score{padding:6px 9px;font-size:13px}}
+@media(max-width:365px){#fields{grid-template-columns:1fr}.readout{padding:13px}.quick button{min-width:105px}h1{font-size:25px}.panel{padding:13px}.steps button{font-size:14px}#metrics{gap:10px}.proposal{display:grid;grid-template-columns:46px minmax(0,1fr)}.proposal .darkbtn{grid-column:1 / -1}}
+
+#sign{min-width:44px;padding:7px 11px;font-size:19px;line-height:1.1}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="wordmark"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path fill="#036d61" d="M2 11 19 1l18 10-8 5-10-6-9 5v10l9 5v9L2 29Z"/><path fill="#f27342" d="m14 18 6-4 7 4 10-5v16L22 39V27l7-4v-2l-9 5-6-3Z"/></svg><span>BBXNEXUS <em>Academy</em></span></div>
+<div class="languages" role="group" aria-label="Language / भाषा"><button id="mr" lang="mr">मराठी</button><button id="en" lang="en">English</button></div>
+</div></header>
+<main class="wrap">
+<section class="mast">
+<div class="lead">
+<div class="eyebrow"><span></span> EXIM LAB &nbsp; / &nbsp; 01 &nbsp; · &nbsp; <b data-i="practice"></b></div>
+<h1 data-i="heading"></h1><p data-i="intro"></p>
+</div>
+<svg class="harbor" role="img" aria-label="An illustrated container ship at the port" viewBox="0 0 500 231">
+<defs><pattern id="ribs" width="7" height="22" patternUnits="userSpaceOnUse"><path d="M2 0v22" opacity=".17" stroke="#083c42" stroke-width="2"/></pattern></defs>
+<circle cx="355" cy="96" r="79" fill="#fed17b"/>
+<path d="M15 160 74 101l36 29 58-44 59 46 89-43 74 64 80-35 30 24v53H12" fill="#acd8c7"/>
+<g fill="none" stroke="#528e85" stroke-width="4"><path d="M384 179v-85h38v85m-40-84 28-52 27 54M306 92h155M310 92l100-49 49 48m-66 43h32m-41 32 37-70m-34 0 35 66"/><path d="M332 91v39m17-39v39" stroke-width="2"/></g>
+<path fill="#e66739" d="M320 123h42v21h-42z"/><path d="M21 178q52-12 120 0t152 0q63-8 149 0h58v54H0z" fill="#5db9ac"/>
+<path d="M37 143h308l22-12h57l-31 52H76Z" fill="#103f4b"/><path d="M61 170h339l-8 14H77Z" fill="#ec7143"/>
+<path fill="#fff8e8" d="M65 95h58v49H65zM60 83h71v15H60z"/><path d="M88 83V57m-8 11h20" stroke="#123d43" stroke-width="3"/>
+<path d="M72 90h49m-47 17h34m-34 12h18" stroke="#103f4b" stroke-width="6" stroke-dasharray="7 4"/>
+<g stroke="#e5f7e8" stroke-width="2"><path fill="#eb7845" d="M136 117h66v26h-66zm135 0h65v26h-65z"/><path fill="#06766d" d="M203 117h67v26h-67zm-67-26h66v26h-66z"/><path fill="#ffbe61" d="M203 91h67v26h-67z"/></g>
+<path d="M136 92h134v25h65v26H136Z" fill="url(#ribs)"/><g stroke="#fbffed" fill="none" stroke-width="3" stroke-linecap="round"><path d="M5 188q31-8 64 0t69 0 70 0 69 0 70 0 69 0 69 0M91 203h56m84 6h88m69-8h61M188 53q12-9 23 2 7-12 20-8M257 34q8-5 13 2 6-9 13-5"/></g>
+</svg></section>
+<div class="lower">
+<section class="panel formpanel">
+<div class="sectiontitle"><h2 data-i="case"></h2><button id="reset" class="textbtn" data-i="reset"></button></div>
+<p class="sub" data-i="sub"></p>
+<div id="fields"></div>
+<div class="quick"><button id="scenario" data-i="more"></button><button id="shock" data-i="cut"></button></div>
+<div class="readout" aria-live="polite" aria-atomic="true"><div class="summary"><div><small id="totalLabel"></small><strong id="profit"></strong></div><span id="badge"></span></div><div id="metrics"></div></div>
+<p class="fine" data-i="limits"></p>
+</section>
+<section class="panel activity">
+<div class="sectiontitle"><h2 data-i="challenge"></h2><span class="score" id="score"></span></div>
+<div class="steps" id="steps"></div>
+<div id="lesson" aria-live="polite"></div>
+<section class="verify">
+<h3 data-i="review"></h3><p class="sub" data-i="reviewtext"></p>
+<div class="reviewline"><label for="claim" data-i="submitted"></label><div class="proposal"><button id="sign" type="button" aria-label="Change sign">±</button><input id="claim" inputmode="decimal" autocomplete="off" placeholder="₹"><button class="darkbtn" id="compare" data-i="compare"></button></div></div>
+<p class="response" id="verified" role="status"></p>
+<div class="quick" id="human" hidden><button id="keep" data-i="keep"></button><button id="revise" data-i="revise"></button></div>
+<p class="fine" id="downloadStatus" role="status"></p>
+</section></section></div>
+<footer><b>BBXNEXUS Academy</b><span data-i="privacy"></span></footer>
+</main>
+<script>/* Offline, deterministic workflow. Money enters as rupees and is calculated in paise.
+   Each stage consumes one immutable snapshot. No network calls or trade actions. */
+const TradeLab = (() => {
+  "use strict";
+  const fields = Object.freeze(["quantity", "loss", "buy", "packing", "freight", "offer"]);
+  const defaults = Object.freeze({quantity:"5000", loss:"250", buy:"18", packing:"9000", freight:"25000", offer:"30"});
+  const integer = /^(0|[1-9][0-9]{0,6})$/;
+  const money = /^(0|[1-9][0-9]{0,7})(\.\d{1,2})?$/;
+  function paise(raw) {
+    const [major, fraction = ""] = raw.split(".");
+    return Number(major) * 100 + Number(fraction.padEnd(2, "0"));
+  }
+  function plan(record) {
+    if (!record || typeof record !== "object" || Array.isArray(record)) return {errors:{record:"schema"}};
+    const errors = {}, input = {}, parsed = {};
+    for (const field of fields) {
+      const val = Object.hasOwn(record, field) ? record[field] : undefined;
+      if (typeof val !== "string" || !val.trim()) {errors[field]="missing"; continue;}
+      const raw = val.trim(), weight = field==="quantity" || field==="loss";
+      if (!(weight ? integer : money).test(raw)) {errors[field]=weight?"kg":"money"; continue;}
+      const n = weight ? Number(raw) : paise(raw);
+      if (n > (weight ? 1000000 : (field === "buy" || field === "offer" ? 100000000 : 9999999999))) {
+        errors[field]="limit"; continue;
+      }
+      if (n===0 && ["quantity","buy","offer"].includes(field)) {errors[field]="positive"; continue;}
+      input[field]=raw;
+      parsed[field]=n;
+    }
+    if (!errors.loss && !errors.quantity && parsed.loss>=parsed.quantity) errors.loss="loss";
+    if (Object.keys(errors).length) return {errors};
+    return {input:Object.freeze(input), values:Object.freeze(parsed)};
+  }
+  function calculate(v) {
+    const sold=v.quantity-v.loss, costGoods=v.quantity*v.buy, logistics=v.packing+v.freight;
+    const cost=costGoods+logistics, revenue=sold*v.offer;
+    return Object.freeze({sold,costGoods,logistics,cost,revenue,profit:revenue-cost,
+      floor:Math.ceil(cost/sold)});
+  }
+  function review(r) {
+    return Object.freeze({outcome:r.profit>0?"surplus":r.profit<0?"shortfall":"even",
+      gapPerKg:Math.max(0,r.floor-Math.floor(r.revenue/r.sold))});
+  }
+  // Independent exact-integer path, recomputed from the original decimal strings.
+  function verify(input, proposal) {
+    try {
+      if (!proposal || !input || plan(input).errors) return false;
+      const cents = s => BigInt((s.trim()+ (s.includes(".") ? "" : ".")).padEnd(
+        (s.trim()+".").indexOf(".")+3,"0").replace(".",""));
+      const kg=BigInt(input.quantity), waste=BigInt(input.loss), shipped=kg-waste;
+      const totalBuy=cents(input.buy)*kg, shipping=cents(input.freight)+cents(input.packing);
+      const paid=totalBuy+shipping, sales=cents(input.offer)*shipped;
+      const checks={sold:shipped,costGoods:totalBuy,logistics:shipping,cost:paid,revenue:sales,
+        profit:kg*(cents(input.offer)-cents(input.buy))-waste*cents(input.offer)-shipping,
+        floor:(paid+shipped-1n)/shipped};
+      return Object.entries(checks).every(([key,value])=>Number.isSafeInteger(proposal[key])&&
+        BigInt(proposal[key])===value);
+    } catch {return false;}
+  }
+  function run(record, proposal) {
+    const parsed=plan(record);
+    if (parsed.errors) return Object.freeze({status:"incomplete",errors:Object.freeze(parsed.errors)});
+    const result=calculate(parsed.values);
+    if (!verify(parsed.input, proposal===undefined?result:proposal))
+      return Object.freeze({status:"disputed",reason:"independent_check_failed"});
+    return Object.freeze({status:"verified",input:parsed.input,result,review:review(result)});
+  }
+  function receipt(report,decision) {
+    if (!["keep","revise"].includes(decision) || report?.status!=="verified" ||
+        !verify(report.input,report.result)) throw Error("Review a verified case first");
+    const checked=run(report.input);
+    return Object.freeze({schema:"bbxnexus.academy/1",purpose:"practice",input:checked.input,
+      units:{inputMoney:"INR",resultMoney:"paise",weight:"kg",floor:"paise/kg"},
+      result:checked.result, review:checked.review,decision,
+      exclusions:["taxes","duty","exchange rate","insurance","financing","all unlisted charges"],
+      action:"none"});
+  }
+  return Object.freeze({fields,defaults,plan,calculate,review,verify,run,receipt});
+})();
+if (typeof module !== "undefined" && module.exports) module.exports=TradeLab;
+</script>
+<script>"use strict";
+(() => {
+const $=id=>document.getElementById(id);
+const words={
+ practice:["सराव","Practice"],
+ heading:["या मालाच्या विक्रीत नफा होईल का?","Will this shipment turn a profit?"],
+ intro:["नाशिक ते जेबेल अली. कांद्याच्या काल्पनिक खेपेत घट, खर्च आणि विक्रीदर बदलून बघा.","Nashik to Jebel Ali. Explore how losses, costs and price affect a fictional shipment of onions."],
+ case:["खेपेचा हिशेब","Shipment inputs"],reset:["मूळ उदाहरण","Reset case"],
+ sub:["सर्व दर भारतीय रुपयांत. खर्च नसेल तर 0 लिहा.","Enter amounts in Indian rupees. Use 0 for an absent charge."],
+ quantity:["खरेदीचे वजन","Purchased weight"],loss:["वजनात घट","Weight lost"],buy:["खरेदीदर","Purchase price"],packing:["पॅकिंग खर्च","Packing cost"],freight:["वाहतूक खर्च","Freight cost"],offer:["विक्रीदर","Selling price"],
+ more:["वाहतूक +₹१०,०००","Freight +₹10,000"],cut:["विक्रीदर −₹५/किलो","Offer −₹5/kg"],
+ limits:["शिकण्यासाठी सोपं उदाहरण. कर, सीमा शुल्क, विमा, कर्ज, चलनबदल आणि इतर खर्च वगळले आहेत. प्रत्यक्ष कोटेशनसाठी वापरू नका.","Simplified practice case. Excludes taxes, duty, insurance, financing, currency exchange and other unlisted charges. Keep this separate from real quotes."],
+ challenge:["सात पायऱ्यांचा सराव","Seven quick challenges"],
+ review:["उत्तराची स्वतंत्र पडताळणी","Check a proposed answer"],
+ reviewtext:["स्वतःचा किंवा AI ने सुचवलेला नफा तपासा. तोटा असल्यास उणे चिन्ह वापरा. मग तुमचा निर्णय नोंदवा.","Test your own answer or one suggested by an AI. Use a minus sign for a loss. Then record your decision."],
+ sign:["रकमेचे अधिक किंवा उणे चिन्ह बदला","Toggle profit or loss sign"],submitted:["प्रस्तावित नफा (₹)","Proposed profit (₹)"],compare:["तपासा","Check"],
+ keep:["मान्य · JSON जतन करा","Keep · Save JSON"],revise:["फेरविचार · JSON जतन करा","Revise · Save JSON"],
+ privacy:["ऑफलाइन सराव. खाते, API किंवा ऑर्डरची गरज नाही.","Offline practice. No account, API or orders."],
+ profit:["सरावातील अंदाजित नफा","Estimated practice profit"],shortfall:["तोटा","Loss"],surplus:["नफा","Profit"],even:["ना नफा ना तोटा","Break-even"],
+ sold:["विक्रीचे वजन","Saleable weight"],costGoods:["मालाची खरेदी","Cost of goods"],logistics:["पॅकिंग आणि वाहतूक","Packing and freight"],cost:["एकूण खर्च","Total cost"],revenue:["विक्रीची रक्कम","Sales revenue"],floor:["तोटा टाळण्यासाठी किमान दर","Break-even price"],
+ kg:["पूर्ण किलो लिहा.","Enter whole kilograms."],money:["रक्कम दोन दशांशांपर्यंत लिहा.","Use up to two decimal places."],positive:["शून्यापेक्षा जास्त हवे.","Enter more than zero."],missing:["आकडा लिहा.","Enter a number."],limit:["सरावाची मर्यादा ओलांडली.","Exceeds the practice limit."],lossError:["घट खरेदीपेक्षा कमी हवी.","Loss must be below purchased weight."],
+ incomplete:["वरचे आकडे तपासा.","Check the highlighted inputs."],disputed:["आकडे जुळत नाहीत.","The two calculations disagree."],
+ fix:["आधी खेपेचे आकडे दुरुस्त करा. मग सराव सुरू होईल.","Correct the shipment inputs to start the challenges."],
+ step:["पायरी","Step"],next:["पुढचा प्रश्न →","Next question →"],again:["पुन्हा सराव करा","Practise again"],
+ correct:["बरोबर!","Correct!"],finished:["सातही उत्तरे बरोबर! आता तुमचा हिशेब पडताळा.","All seven solved! Check your estimate below."],wrong:["पुन्हा प्रयत्न करा. सूत्र वापरून पहा.","Try again with the formula above."],
+ valid:["दोन्ही गणितं जुळली. अंतिम निर्णय तुमचा.","Both calculations agree. You decide whether to keep this case."],invalid:["उत्तर जुळले नाही. संपूर्ण खरेदीचा खर्च आणि विकलेल्या वजनाची रक्कम तपासा.","Mismatch. Check what you paid for all the goods and what you sold after losses."],
+ claimError:["नफा रुपयांत लिहा. उदा. 18500 किंवा -500.","Enter rupees, for example 18500 or -500."], saved:["सरावाची JSON पावती डाउनलोडसाठी तयार झाली. कोणताही व्यवहार झालेला नाही.","Practice receipt prepared for download. No trade was placed."],
+ changed:["आकडे बदलले. नवीन सराव सुरू केला.","Inputs changed. Exercises restarted."],unit:["किलो","kg"]
+};
+const questions=[
+ ["घट वजा केल्यावर किती माल विकता येईल?","How much can you sell after weight loss?","खरेदीचे वजन − घट","Purchased weight − weight lost","sold"],
+ ["संपूर्ण मालासाठी किती रुपये मोजले?","What did the entire purchase cost?","खरेदीचे वजन × खरेदीदर. घट झाली तरी मूळ खरेदीचा खर्च कमी होत नाही.","Purchased weight × purchase price. The lost goods were paid for too.","costGoods"],
+ ["पॅकिंग आणि वाहतुकीचा एकूण खर्च किती?","What is the combined packing and freight cost?","पॅकिंग + वाहतूक","Packing + freight","logistics"],
+ ["या उदाहरणात एकूण खर्च किती?","What is the total cost in this exercise?","मालाची खरेदी + पॅकिंग + वाहतूक","Cost of goods + packing + freight","cost"],
+ ["विक्रीतून किती रक्कम येईल?","How much revenue will the sale bring in?","विक्रीचे वजन × विक्रीदर","Saleable weight × selling price","revenue"],
+ ["कोणता दर प्रति किलो घेतल्यास तोटा टळेल?","What is the lowest price per kg that avoids a loss?","एकूण खर्च ÷ विक्रीचे वजन. गरज पडल्यास पुढच्या पूर्ण पैशापर्यंत वाढवा.","Total cost ÷ saleable weight. Round up to the next whole paisa if needed.","floor"],
+ ["सगळे दिलेले खर्च वजा केल्यावर किती उरेल?","What remains after all the listed costs?","विक्रीची रक्कम − एकूण खर्च. उणे उत्तर म्हणजे तोटा.","Revenue − total cost. A negative result means a loss.","profit"]
+];
+let lang=0, step=0, completed=new Set(), wrongChoice=null, report, checkState="", exported=false;
+const tr=k=>words[k][lang], fmt=n=>new Intl.NumberFormat("en-IN").format(n);
+function amount(n) {
+ const v=Math.abs(n), f=v%100;
+ return (n<0?"−":"")+"₹"+fmt(Math.floor(v/100))+(f?"."+String(f).padStart(2,"0"):"");
+}
+const format=(key,n)=>key==="sold"?fmt(n)+" "+tr("unit"):amount(n)+(key==="floor"?"/"+tr("unit"):"");
+const node=(tag,value="",className="")=>{const el=document.createElement(tag);el.textContent=value;if(className)el.className=className;return el;};
+const normal=s=>s.trim().replace(/[०-९]/g,c=>String(c.charCodeAt(0)-2406)).replace(/−/g,"-");
+const read=()=>Object.fromEntries(TradeLab.fields.map(id=>[id,normal($(id).value)]));
+function setup(){
+ for (const key of TradeLab.fields) {
+   const label=node("label"),title=node("span"),unit=node("span","","unit"),input=node("input"),err=node("small","","error");
+   title.dataset.i=key;input.id=key;label.htmlFor=key;input.autocomplete="off";input.inputMode=["quantity","loss"].includes(key)?"numeric":"decimal";
+   input.value=TradeLab.defaults[key];err.id="error-"+key;
+   input.setAttribute("aria-describedby",err.id);input.addEventListener("input",resetProgress);
+   unit.append(input,node("small","","unitname"));label.append(title,unit,err);$("fields").append(label);
+ }
+}
+function drawCase(){
+ report=TradeLab.run(read());const ready=report.status==="verified";
+ for (const k of TradeLab.fields) {
+   const error=report.errors?.[k];$("error-"+k).textContent=error?tr(error==="loss"?"lossError":error):"";
+   $(k).setAttribute("aria-invalid",String(Boolean(error)));
+   $(k).nextElementSibling.textContent=["loss","quantity"].includes(k)?tr("unit"):["buy","offer"].includes(k)?"₹/"+tr("unit"):"₹";
+ }
+ $("compare").disabled=$("sign").disabled=$("claim").disabled=!ready;
+ $("scenario").disabled=!ready||TradeLab.plan(read()).values.freight>9998999999;
+ $("shock").disabled=!ready||TradeLab.plan(read()).values.offer<=500;
+ $("totalLabel").textContent=tr("profit");$("metrics").replaceChildren();
+ $("badge").className=!ready||report.review.outcome==="shortfall"?"warn":"";
+ $("badge").textContent=ready?tr(report.review.outcome):"—";
+ $("profit").textContent=ready?amount(report.result.profit):tr(report.status);
+ if(ready)for(const k of ["sold","floor","cost","revenue"]){
+   const box=node("span",tr(k));box.append(node("b",format(k,report.result[k])));$("metrics").append(box);
+ }
+}
+function drawLesson(focus=false) {
+ const el=$("lesson");el.replaceChildren();$("steps").replaceChildren();$("score").textContent=completed.size*10+" / 70 XP";
+ if(report.status!=="verified"){el.append(node("p",tr("fix"),"tip"));return;}
+ questions.forEach((q,i)=>{
+   const b=node("button",(completed.has(i)?"✓ ":"")+(i+1),completed.has(i)?"done":"");
+   b.setAttribute("aria-label",tr("step")+" "+(i+1)+" "+tr(q[4]));if(i===step)b.setAttribute("aria-current","step");
+   b.onclick=()=>{step=i;wrongChoice=null;drawLesson(true);};$("steps").append(b);
+ });
+ const q=questions[step], key=q[4], solution=report.result[key], done=completed.has(step);
+ const title=node("h3",q[lang]);title.tabIndex=-1;
+ el.append(node("p",tr("step")+" "+(step+1)+" / 7   ·   "+tr(key),"topic"),title,node("p",q[2+lang],"tip"));
+ const delta=key==="floor"?1:Math.max(key==="sold"?1:100,Math.floor(Math.abs(solution)/10));
+ const fake1=solution+delta, fake2=solution<delta&&key!=="profit"?solution+2*delta:solution-delta;
+ const choices=[fake1,fake2];choices.splice((Math.abs(report.result.sold)+step*2)%3,0,solution);
+ const options=node("div","","choices");
+ choices.forEach((v,i)=>{
+   const b=node("button");b.append(node("i","ABC"[i]),node("span",format(key,v)));
+   if(done){b.disabled=true;if(v===solution)b.className="right";}
+   else if(wrongChoice===v)b.className="wrong";
+   b.onclick=()=>{if(v===solution){completed.add(step);wrongChoice=null;}else wrongChoice=v;
+     drawLesson();if(v===solution)$("next").focus({preventScroll:true});else $("lesson").querySelector("button.wrong")?.focus({preventScroll:true});};
+   options.append(b);
+ });
+ el.append(options);
+ if(done){
+   el.append(node("p",completed.size===7?tr("finished"):tr("correct")+"  "+format(key,solution),"response good"));
+   const next=node("button",completed.size===7?tr("again"):tr("next"),"darkbtn");next.id="next";
+   next.onclick=()=>{if(completed.size===7){step=0;completed.clear();}else do{step=(step+1)%7;}while(completed.has(step));wrongChoice=null;drawLesson(true);};el.append(next);
+ }else if(wrongChoice!==null)el.append(node("p",tr("wrong"),"response bad"));
+ if(focus)title.focus({preventScroll:true});
+}
+function drawReview(){
+ $("verified").textContent=checkState?tr(checkState):"";
+ $("verified").className="response "+(checkState==="valid"?"good":"bad");
+ $("human").hidden=checkState!=="valid";$("downloadStatus").textContent=exported?tr("saved"):"";
+}
+function render(){
+ document.documentElement.lang=lang?"en":"mr";
+ $("sign").title=tr("sign");$("sign").setAttribute("aria-label",tr("sign"));
+ document.querySelectorAll("[data-i]").forEach(el=>el.textContent=tr(el.dataset.i));
+ $("mr").setAttribute("aria-pressed",String(!lang));$("en").setAttribute("aria-pressed",String(Boolean(lang)));
+ drawCase();drawLesson();drawReview();
+}
+function resetProgress(){
+ completed.clear();step=0;wrongChoice=null;checkState="";exported=false;$("claim").value="";
+ drawCase();drawLesson();drawReview();
+}
+function compare(){
+ const value=normal($("claim").value);exported=false;
+ if (!/^-?\d{1,14}(\.\d{1,2})?$/.test(value))checkState="claimError";
+ else{
+   const [whole,fraction=""]=value.replace("-","").split(".");
+   const proposal=(Number(whole)*100+Number(fraction.padEnd(2,"0")))*(value.startsWith("-")?-1:1);
+   const checked=TradeLab.run(read(),{...report.result,profit:proposal});
+   checkState=checked.status==="verified"?"valid":"invalid";
+ }
+ drawReview();
+}
+function save(decision){
+ const current=TradeLab.run(read());
+ if(current.status!=="verified"||JSON.stringify(current.input)!==JSON.stringify(report.input)){resetProgress();return;}
+ compare();if(checkState!=="valid")return;
+ const result=TradeLab.receipt(current,decision), a=node("a");
+ const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+"\n"],{type:"application/json"}));
+ a.href=url;a.download="EXIM-practice-"+decision+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);exported=true;drawReview();
+}
+$("mr").onclick=()=>{lang=0;render();};$("en").onclick=()=>{lang=1;render();};
+$("reset").onclick=()=>{for(const id of TradeLab.fields)$(id).value=TradeLab.defaults[id];resetProgress();};
+$("scenario").onclick=()=>{$("freight").value=((TradeLab.plan(read()).values.freight+1000000)/100).toFixed(2);resetProgress();};
+$("shock").onclick=()=>{$("offer").value=((TradeLab.plan(read()).values.offer-500)/100).toFixed(2);resetProgress();};
+$("claim").oninput=()=>{checkState="";exported=false;drawReview();};
+$("sign").onclick=()=>{
+ const control=$("claim"),raw=control.value.trim();
+ control.value=/^[-−]/.test(raw)?raw.slice(1):"-"+raw;
+ control.oninput();control.focus();
+};
+$("claim").onkeydown=e=>{if(e.key==="Enter")compare();};
+$("compare").onclick=compare;$("keep").onclick=()=>save("keep");$("revise").onclick=()=>save("revise");
+setup();render();
+})();
+</script>
+</body></html>

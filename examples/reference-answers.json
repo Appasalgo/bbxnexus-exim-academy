@@ -1,0 +1,116 @@
+[
+  {
+    "id": "onions-mr",
+    "status": "verified",
+    "profitPaise": 1850000
+  },
+  {
+    "id": "onions-en",
+    "status": "verified",
+    "profitPaise": 1850000
+  },
+  {
+    "id": "lower-price-mr",
+    "status": "verified",
+    "profitPaise": -525000
+  },
+  {
+    "id": "lower-price-en",
+    "status": "verified",
+    "profitPaise": -525000
+  },
+  {
+    "id": "no-loss-mr",
+    "status": "verified",
+    "profitPaise": 0
+  },
+  {
+    "id": "no-loss-en",
+    "status": "verified",
+    "profitPaise": 0
+  },
+  {
+    "id": "round-up-mr",
+    "status": "verified",
+    "profitPaise": 2
+  },
+  {
+    "id": "round-up-en",
+    "status": "verified",
+    "profitPaise": 2
+  },
+  {
+    "id": "no-packing-mr",
+    "status": "verified",
+    "profitPaise": 2750000
+  },
+  {
+    "id": "no-packing-en",
+    "status": "verified",
+    "profitPaise": 2750000
+  },
+  {
+    "id": "almost-all-lost-mr",
+    "status": "verified",
+    "profitPaise": -12397000
+  },
+  {
+    "id": "almost-all-lost-en",
+    "status": "verified",
+    "profitPaise": -12397000
+  },
+  {
+    "id": "unknown-cost-mr",
+    "status": "incomplete"
+  },
+  {
+    "id": "unknown-cost-en",
+    "status": "incomplete"
+  },
+  {
+    "id": "all-lost-mr",
+    "status": "incomplete"
+  },
+  {
+    "id": "all-lost-en",
+    "status": "incomplete"
+  },
+  {
+    "id": "negative-loss-mr",
+    "status": "incomplete"
+  },
+  {
+    "id": "negative-loss-en",
+    "status": "incomplete"
+  },
+  {
+    "id": "decimal-mr",
+    "status": "verified",
+    "profitPaise": 1688750
+  },
+  {
+    "id": "decimal-en",
+    "status": "verified",
+    "profitPaise": 1688750
+  },
+  {
+    "id": "loss-shock-mr",
+    "status": "verified",
+    "profitPaise": -1000000
+  },
+  {
+    "id": "loss-shock-en",
+    "status": "verified",
+    "profitPaise": -1000000
+  },
+  {
+    "id": "extra-fee-mr",
+    "status": "verified",
+    "profitPaise": 850000
+  },
+  {
+    "id": "extra-fee-en",
+    "status": "verified",
+    "profitPaise": 850000
+  }
+]
